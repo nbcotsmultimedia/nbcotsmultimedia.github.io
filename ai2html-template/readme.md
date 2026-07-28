@@ -12,41 +12,18 @@ To get started with AI2HTML, follow these steps:
 4. Open the Illustrator template file provided within the template folder.
 5. Design your graphic within Illustrator, ensuring to remove any unused artboards.
 6. Run the AI2HTML script by navigating to `File > Scripts > Other Script...` and selecting `ai2html.js`.
-7. After running the script, check the generated `output` folder for PNGs and an HTML file. Open the HTML in your browser to preview the graphic.
+7. After running the script, check the generated `output` folder for PNGs and an HTML files. There are two HTML files, `project-name.html` and `project-name.preview.html`. The first file will hold just your graphic, the second will have pym and your hed, dek, etc. if you included them (see below).
 8. Make sure the graphic is responsive and looks good on different screen sizes.
 9. For any changes, rerun the script in Illustrator which will regenerate the necessary files.
 
-## Adding Meta Tag and Crosstalk
+## HTML Template + Adding Hed/Dek
+Your file is automatically set to use `template.html` as a template, which has `pym.js` built in. 
 
-To enable interactivity and responsiveness, add the following code to your HTML:
+If you want to generate a graphic with a hed, dek and source note in our style, you can set `local_preview_template` to `template-with-hed.html` under `ai2html-settings` in your Illustrator file. Add your hed, dek, source and byline with the variables under `ai2html-settings`.
 
-```html
-<!-- Add to the head section -->
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<script src="https://media.nbcnewyork.com/assets/editorial/national/common/js/crosstalk.js"></script>
-<script type="text/javascript">
-  document.addEventListener("DOMContentLoaded", function () {
-    xtalk.responsive = false;
-    xtalk.init();
-  });
-</script>
+If you don't want to include all elements, like a dek, for instance, go into `template-with-hed.html` and delete the corresponding html element. Rerun the `ai2html.js` script in Illustrator.
 
-<!-- Add to the bottom of the body section -->
-<script
-  src="https://code.jquery.com/jquery-3.1.1.slim.min.js"
-  integrity="sha384-A7FZj7v+d/sdmMqp/nOQwliLvUsJfDHW+k9Omg/a/EheAdgtzNs3hpfag6Ed950n"
-  crossorigin="anonymous"
-></script>
-<script>
-  $(document).ready(function () {
-    console.log("ready");
-    setTimeout(function () {
-      xtalk.signalIframe();
-    }, 2000);
-    xtalk.signalIframe();
-  });
-</script>
-```
+You can also use your own custom template if you'd like. Templating inspired by [this repo](https://github.com/eidietrich/pym-ai2html-template) from the Montana Free Press.
 
 ## FAQ
 

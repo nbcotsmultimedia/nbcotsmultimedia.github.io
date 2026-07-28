@@ -1,0 +1,23 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://media.nbcnewyork.com/assets/editorial/national/common/js/pym.v1.min.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,500,300,100' rel='stylesheet' type='text/css'>
+    <link href="https://visuals.otsops.com/override-css/viz-embeds-head-foot.css" rel="stylesheet" type="text/css">
+    <title>{{ hed }}</title>
+</head>
+
+<body>
+    <p class="vizTitle">{{ hed }}</p>
+    <p class="vizBlurb">{{ dek }}</p>
+    <div>{{ ai2htmlPartial }}</div>
+    <p class="vizFoot">{{ notes }}<br/>Source: {{ source }} • Chart: {{ byline }}</p>
+
+    <script>
+        let pymChild = new pym.Child({ polling: 500 });
+    </script>
+</body>
+
+</html>
